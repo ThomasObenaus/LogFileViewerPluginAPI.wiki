@@ -20,7 +20,7 @@ public void onNewLine( ILogLine line )
 
 public void onNewBlockOfLines( List<ILogLine> blockOfLines )
 {// here we can count and print out the number of lines
- this.numLogLines++;
+ this.numLogLines += blockOfLines.size();
  System.out.println( "#LLs=" + this.numLogLines );}
 ```
 ### Plugin life-cycle methods
@@ -197,14 +197,15 @@ public class LogLineCounter extends Plugin
 	@Override
 	public void onNewLine( ILogLine line )
 	{
-		// deprecated. nothing to do, since the LogFileViewer uses onNewBlockOfLines instead
+		// deprecated. nothing to do, since the LogFileViewer 
+                // uses onNewBlockOfLines instead
 	}
 
 	@Override
 	public void onNewBlockOfLines( List<ILogLine> blockOfLines )
 	{
 		// here we can count and print out the number of lines
-		this.numLogLines++;
+		this.numLogLines +=blockOfLines.size();
 		System.out.println( "#LLs=" + this.numLogLines );
 	}
 
