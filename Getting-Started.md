@@ -17,4 +17,4 @@ For example call it _MyPlugin_.
 And copy these three files into a folder within your project-directory (e.g. `MyProject/libs`).
 
 ### 3. Add the library to your class-path
-Click with the right mouse-button on your project (_MyPlugin_). On the context-menu chose `Build Path>Configure Build Path...`. Now in the opening dialog click `Add JARs...` and 
+Click with the right mouse-button on your project (_MyPlugin_). On the context-menu chose `Build Path>Configure Build Path...`. Now in the opening dialog click `Add JARs...` and select the `thobe.logfileviewer.plugin.api.jar` from the directory `MyPlugin/libs`.
