@@ -1,9 +1,94 @@
 ## Setup the IDE
 At first you have to [set up your IDE](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/wiki/Setup-your-IDE) (load the library etc). After you have done that we can start with the first example.
 
-## First example - LogLineCounter
+## First example (without gui) - LogLineCounter
 As a first example we want to create a plugin that simply counts the logged lines. 
 To get that plugin we create a new class the `LogLineCounter` that extends the `thobe.logfileviewer.plugin.Plugin`. On extending the `Plugin` we have to implement a bunch of methods. Most of them are needed to give some information about the specific plugin (such as a description, name, version, ...). 
+
+### g
+```Java
+import java.util.List;
+import java.util.regex.Pattern;
+
+import thobe.logfileviewer.plugin.Plugin;
+import thobe.logfileviewer.plugin.api.IPluginAccess;
+import thobe.logfileviewer.plugin.api.IPluginUIComponent;
+import thobe.logfileviewer.plugin.source.logline.ILogLine;
+
+/*
+ *  Copyright (C) 2014, Thomas Obenaus. All rights reserved.
+ *  Licensed under the New BSD License (3-clause lic)
+ *  See attached license-file.
+ *
+ *	Author: 	Thomas Obenaus
+ *	EMail:		obenaus.thomas@gmail.com
+ *  Project:    MyPlugin
+ */
+
+/**
+ * @author Thomas Obenaus
+ * @source LogLineCounter.java
+ * @date Apr 12, 2015
+ */
+public class LogLineCounter extends Plugin
+{
+
+	public LogLineCounter( )
+	{
+		super( "LogLineCounter", "LogLineCounter" );
+	}
+
+	@Override
+	public IPluginUIComponent getUIComponent( )
+	{
+		// just return null since we have no gui
+		return null;
+	}
+
+	@Override
+	public int getMajorVersion( )
+	{
+		return 0;
+	}
+
+	@Override
+	public int getMinorVersion( )
+	{
+		return 1;
+	}
+
+	@Override
+	public int getBugfixVersion( )
+	{
+		return 0;
+	}
+
+	@Override
+	public String getPluginDescription( )
+	{
+		return "Plugin counting log-lines";
+	}
+
+	@Override
+	public String getNameOfMemoryWatchable( )
+	{
+		return "LogLineCounter";
+	}
+	
+	@Override
+	public long getMemory( )
+	{
+		// nothing to do since we don't consume mem
+		return 0;
+	}
+
+	@Override
+	public void freeMemory( )
+	{
+		// nothing to do since we don't consume mem
+	}
+}
+```
 
 
 
