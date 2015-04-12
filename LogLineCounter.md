@@ -141,3 +141,8 @@ public class LogLineCounter extends Plugin
 	}
 }
 ```
+
+## Result
+As a result you can see that this simple plugin prints the read lines to console.
+
+![LogLineCounter in action](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/wiki/coding/getting-started/LogFileCounter_WO_GUI.png)
