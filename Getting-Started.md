@@ -28,7 +28,21 @@ public long getMemory( )
   return 0;}
 
 public void freeMemory( )
-{// nothing to do since we don't consume mem}
+{// nothing to do since we don't consume mem
+}
+```
+
+### Configuration methods
+
+```Java
+public Pattern getLineFilter( )
+{ // return null to get all log-lines,
+  // use a pattern to get only specific log-lines
+  return null;}
+
+public IPluginUIComponent getUIComponent( )
+{  // just return null since we have no gui
+  return null;}
 ```
 
 ### g
