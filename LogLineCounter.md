@@ -102,11 +102,8 @@ public IPluginUIComponent getUIComponent( )
 package thobe.logfileviewer.plugins.examples.llcounter;
 
 import java.util.List;
-import java.util.regex.Pattern;
 
 import thobe.logfileviewer.plugin.Plugin;
-import thobe.logfileviewer.plugin.api.IPluginAccess;
-import thobe.logfileviewer.plugin.api.IPluginUIComponent;
 import thobe.logfileviewer.plugin.source.logline.ILogLine;
 
 /*
