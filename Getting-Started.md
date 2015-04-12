@@ -26,6 +26,40 @@ public void onNewBlockOfLines( List<ILogLine> blockOfLines )
  this.numLogLines++;
  System.out.println( "#LLs=" + this.numLogLines );}
 ```
+### Plugin life-cycle methods
+```Java
+public boolean onStarted( )
+{// called on starting the plugin 
+// other plugins might no be available at this point
+return true;}
+
+public boolean onRegistered( IPluginAccess pluginAccess )
+{// called when this plugin is registered 
+// other plugins are available at this point and can be
+// referenced via IPluginAccess
+return true;}
+
+public void onLogStreamOpened( )
+{// called whenever a new logstream (file or over ip) is opened
+this.numLogLines = 0;}
+
+public void onPrepareCloseLogStream( )
+{// called whenever the current logstream will be closed
+}
+
+public void onLogStreamClosed( )
+{// called whenever the current logstream is closed
+}
+
+public void onUnRegistered( )
+{// called when this plugin is unregistered
+}
+
+public boolean onStopped( )
+{// called when this plugin is stopped
+return true;}
+```
+
 ### Common information methods 
 
 ```Java
@@ -150,7 +184,6 @@ public class LogLineCounter extends Plugin
 	}
 }
 ```
-
 
 
 
