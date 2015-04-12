@@ -5,6 +5,6 @@ In this description we use Eclipse 4.4.1 as IDE. Since there are no really compl
 ### 1. Create a new Java Project
 
 For example call it _MyPlugin_.
-![create a new java project](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/wiki/coding/getting-started/NewJavaProject.png)
+
 
 
