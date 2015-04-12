@@ -13,52 +13,21 @@ super( "LogLineCounter", "LogLineCounter.logging" );}
 These are the important methods. At this point you get the data you want to process and visualize.
 
 ```Java
-public void onNewLine( ILogLine line )
-{ // deprecated. nothing to do, since the LogFileViewer uses 
-//onNewBlockOfLines instead
-}
-
 public void onNewBlockOfLines( List<ILogLine> blockOfLines )
 {// here we can count and print out the number of lines
  this.numLogLines += blockOfLines.size();
  System.out.println( "#LLs=" + this.numLogLines );}
 ```
-### Plugin life-cycle methods
+### Plugin life-cycle methods 
+There are several methods for handling the plugins life-cycle. At this point we only need to know the point at which the log-stream (file or ip-connection) was opened. The remaining methods will be described in the following examples.
 ```Java
-public boolean onStarted( )
-{// called on starting the plugin 
-// other plugins might no be available at this point
-return true;}
-
-public boolean onRegistered( IPluginAccess pluginAccess )
-{// called when this plugin is registered 
-// other plugins are available at this point and can be
-// referenced via IPluginAccess
-return true;}
-
 public void onLogStreamOpened( )
 {// called whenever a new logstream (file or over ip) is opened
 this.numLogLines = 0;}
-
-public void onPrepareCloseLogStream( )
-{// called whenever the current logstream will be closed
-}
-
-public void onLogStreamClosed( )
-{// called whenever the current logstream is closed
-}
-
-public void onUnRegistered( )
-{// called when this plugin is unregistered
-}
-
-public boolean onStopped( )
-{// called when this plugin is stopped
-return true;}
 ```
 
 ### Common information methods 
-
+The following methods you have to implement at least. The remaining methods will be explained in one of the following examples.
 ```Java
 public int getMajorVersion( )
 {return 0;}
@@ -68,12 +37,6 @@ public int getMinorVersion( )
 
 public int getBugfixVersion( )
 {return 0;}
-
-public String getPluginDescription( )
-{return "Plugin counting log-lines";}
-
-public String getNameOfMemoryWatchable( )
-{return "LogLineCounter";}
 
 public long getMemory( )
 {// nothing to do since we don't consume mem
@@ -90,10 +53,6 @@ public void freeMemory( )
 public Pattern getLineFilter( )
 { // return null to get all log-lines,
   // use a pattern to get only specific log-lines
-  return null;}
-
-public IPluginUIComponent getUIComponent( )
-{  // just return null since we have no gui
   return null;}
 ```
 
