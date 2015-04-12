@@ -5,6 +5,13 @@ At first you have to [set up your IDE](https://github.com/ThomasObenaus/LogFileV
 As a first example we want to create a plugin that simply counts the logged lines. 
 To get that plugin we create a new class the `LogLineCounter` that extends the `thobe.logfileviewer.plugin.Plugin`. On extending the `Plugin` we have to implement a bunch of methods. Most of them are needed to give some information about the specific plugin (such as a description, name, version, ...). 
 
+### Constructor
+```Java
+public LogLineCounter( )
+{// LogLineCounter - the name of the plugin and the corresponding thread
+// LogLineCounter - the name of the log-channel for the plugin 
+super( "LogLineCounter", "LogLineCounter.logging" );}
+```
 ### Common information methods 
 
 ```Java
