@@ -1,26 +1,12 @@
-## Set up your development environment
+## Setup the IDE
+At first you have to [set up your IDE](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/wiki/Setup-your-IDE) (load the library etc). After you have done that we can start with the first example.
 
-In this description we use Eclipse 4.4.1 as IDE. Since there are no really complex steps needed to configure your IDE for developing plugins for the LogFileViewer the description it should be possible to adopt the explanation easily to other IDE's. 
+## First example - LogLineCounter
+As a first example we want to create a plugin that simply counts the logged lines. 
+To get that plugin we create a new class the `LogLineCounter` that extends the `thobe.logfileviewer.plugin.Plugin`. On extending the `Plugin` we have to implement a bunch of methods. Most of them are needed to give some information about the specific plugin (such as a description, name, version, ...). 
 
-### 1. Create a new Java Project
-Click `File>New>Java Project`
-For example call it _MyPlugin_.
 
-![create a new java project](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/wiki/coding/getting-started/NewJavaProject.png)
 
-### 2. Download the plugin-api
 
-* load the [library (thobe.logfileviewer.plugin.api.jar)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api.jar?raw=true)
-* load the [javadoc (thobe.logfileviewer.plugin.api_doc.zip)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api_doc.zip?raw=true)
-* load the [sources (thobe.logfileviewer.plugin.api_src.zip)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api_src.zip?raw=true)
 
-And copy these three files into a folder within your project-directory (e.g. `MyProject/libs`).
-
-### 3. Add the library to your class-path
-Click with the right mouse-button on your project (_MyPlugin_). On the context-menu chose `Build Path>Configure Build Path...`. Now in the opening dialog click `Add JARs...` and select the `thobe.logfileviewer.plugin.api.jar` from the directory `MyPlugin/libs`.
-
-![Add library to project](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/wiki/coding/getting-started/ConfigureBuildPath.png)
-
-### 4. Add source and javadoc 
-Now publish the place where your IDE can find the sources and the javadoc of the plugin-api. Click with the right mouse-button on your project (_MyPlugin_). On the context-menu chose `Build Path>Configure Build Path...`. Now in the opening dialog expand the entry `thobe.logfileviewer.plugin.api.jar` and double-click on `Source attachment: (None)` to add the `thobe.logfileviewer.plugin.api_src.zip` and on `Javadoc location: (None)` to add the `thobe.logfileviewer.plugin.api_doc.zip`. 
 
