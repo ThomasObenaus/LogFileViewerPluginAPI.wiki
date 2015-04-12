@@ -27,6 +27,8 @@ You have to create a jar-file containing all needed classes including the ones o
 
 ## Use the plugin in the LogFileViewer
 
+To use your plugin you just have to copy the generated jar-file into the plugin-directory of the LogFileViewer. Typically it is configured as the folder `plugins` in the root folder of your LogFileViewer.
+
 
 
 
