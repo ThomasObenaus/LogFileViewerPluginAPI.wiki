@@ -100,7 +100,7 @@ public IPluginUIComponent getUIComponent( )
   return null;}
 ```
 
-### g
+### The complete class
 ```Java
 import java.util.List;
 import java.util.regex.Pattern;
@@ -127,19 +127,16 @@ import thobe.logfileviewer.plugin.source.logline.ILogLine;
  */
 public class LogLineCounter extends Plugin
 {
+	private long	numLogLines;
 
+	/* Constructor */
 	public LogLineCounter( )
-	{
-		super( "LogLineCounter", "LogLineCounter" );
+	{ // LogLineCounter - the name of the plugin and the corresponding thread
+		// LogLineCounter - the name of the log-channel for the plugin 
+		super( "LogLineCounter", "LogLineCounter.logging" );
 	}
 
-	@Override
-	public IPluginUIComponent getUIComponent( )
-	{
-		// just return null since we have no gui
-		return null;
-	}
-
+	/* Common information methods */
 	@Override
 	public int getMajorVersion( )
 	{
@@ -169,7 +166,7 @@ public class LogLineCounter extends Plugin
 	{
 		return "LogLineCounter";
 	}
-	
+
 	@Override
 	public long getMemory( )
 	{
@@ -182,6 +179,88 @@ public class LogLineCounter extends Plugin
 	{
 		// nothing to do since we don't consume mem
 	}
+
+	/* Configuration methods */
+	@Override
+	public Pattern getLineFilter( )
+	{
+		// return null to get all log-lines,
+		// use a pattern to get only specific log-lines
+		return null;
+	}
+
+	@Override
+	public IPluginUIComponent getUIComponent( )
+	{
+		// just return null since we have no gui
+		return null;
+	}
+
+	/* Methods for obtaining the log-lines*/
+	@Override
+	public void onNewLine( ILogLine line )
+	{
+		// deprecated. nothing to do, since the LogFileViewer uses onNewBlockOfLines instead
+	}
+
+	@Override
+	public void onNewBlockOfLines( List<ILogLine> blockOfLines )
+	{
+		// here we can count and print out the number of lines
+		this.numLogLines++;
+		System.out.println( "#LLs=" + this.numLogLines );
+	}
+
+	/* Plugin life-cycle*/
+	@Override
+	public boolean onStarted( )
+	{
+		// called on starting the plugin 
+		// other plugins might no be available at this point
+		return true;
+	}
+
+	@Override
+	public boolean onRegistered( IPluginAccess pluginAccess )
+	{
+		// called when this plugin is registered 
+		// other plugins are available at this point and can be
+		// referenced via IPluginAccess
+		return true;
+	}
+
+	@Override
+	public void onLogStreamOpened( )
+	{
+		// called whenever a new logstream (file or over ip) is opened
+		this.numLogLines = 0;
+	}
+
+	@Override
+	public void onPrepareCloseLogStream( )
+	{
+		// called whenever the current logstream will be closed
+	}
+
+	@Override
+	public void onLogStreamClosed( )
+	{
+		// called whenever the current logstream is closed
+	}
+
+	@Override
+	public void onUnRegistered( )
+	{
+		// called when this plugin is unregistered
+	}
+
+	@Override
+	public boolean onStopped( )
+	{
+		// called when this plugin is stopped
+		return true;
+	}
+
 }
 ```
 
