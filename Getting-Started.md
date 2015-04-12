@@ -17,7 +17,8 @@ These are the important methods. At this point you get the data you want to proc
 
 ```Java
 public void onNewLine( ILogLine line )
-{ // deprecated. nothing to do, since the LogFileViewer uses onNewBlockOfLines instead
+{ // deprecated. nothing to do, since the LogFileViewer uses 
+//onNewBlockOfLines instead
 }
 
 public void onNewBlockOfLines( List<ILogLine> blockOfLines )
