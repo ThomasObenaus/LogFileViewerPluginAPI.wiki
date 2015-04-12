@@ -12,6 +12,19 @@ public LogLineCounter( )
 // LogLineCounter - the name of the log-channel for the plugin 
 super( "LogLineCounter", "LogLineCounter.logging" );}
 ```
+### Methods for obtaining the log-lines
+These are the important methods. At this point you get the data you want to process and visualize.
+
+```Java
+public void onNewLine( ILogLine line )
+{ // deprecated. nothing to do, since the LogFileViewer uses onNewBlockOfLines instead
+}
+
+public void onNewBlockOfLines( List<ILogLine> blockOfLines )
+{// here we can count and print out the number of lines
+ this.numLogLines++;
+ System.out.println( "#LLs=" + this.numLogLines );}
+```
 ### Common information methods 
 
 ```Java
