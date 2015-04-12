@@ -8,6 +8,6 @@ TBD ...
 
 ## Coding
 
-At GettingStarted you find a step-by-step walk through for writing a plugin for the LogFileViewer. 
+At [Getting-Started](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/wiki/Getting-Started) you find a step-by-step walk through for writing a plugin for the LogFileViewer. 
 
 
