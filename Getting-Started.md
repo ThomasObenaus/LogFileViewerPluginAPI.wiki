@@ -10,9 +10,9 @@ For example call it _MyPlugin_.
 
 ### 2. Download the plugin-api
 
-* load the [library (thobe.logfileviewer.plugin.api.jar)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api.jar)
-* load the [javadoc (thobe.logfileviewer.plugin.api_doc.zip)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api_doc.zip)
-* load the [sources (thobe.logfileviewer.plugin.api_src.zip)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api_src.zip)
+* load the [library (thobe.logfileviewer.plugin.api.jar)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api.jar?raw=true)
+* load the [javadoc (thobe.logfileviewer.plugin.api_doc.zip)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api_doc.zip?raw=true)
+* load the [sources (thobe.logfileviewer.plugin.api_src.zip)](https://github.com/ThomasObenaus/LogFileViewerPluginAPI/blob/master/thobe.logfileviewer.plugin.api_src.zip?raw=true)
 
 And copy these three files into a folder within your project-directory (e.g. `MyProject/libs`).
 
